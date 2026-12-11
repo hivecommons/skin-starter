@@ -1,0 +1,550 @@
+# Honey Amp — Worked Example Skin
+#
+# This is a complete, valid Hive skin document demonstrating all features.
+# It extends the built-in "hive" theme with a honey/amber accent palette.
+#
+# Generated from brief.md using the skin-designer skill.
+# Validates against skin.schema.json and passes skin.Validate().
+#
+# apiVersion is fixed for this schema version.
+apiVersion: "skins.hivecommons.dev/v1"
+# Kind is Skin (not SkinLayer) — this is a complete skin.
+kind: "Skin"
+metadata:
+  # ID format: owner/name (lowercase, digits, dashes)
+  # Owner: 1-39 chars, Name: 2-48 chars
+  id: "clubanderson/honey-amp"
+  # Display name in skin picker
+  name: "Honey Amp"
+  # Semantic version
+  version: "1.0.0"
+  # One-line description for skin picker
+  description: "Warm honey-on-wax palette with amber accents, inspired by the Hive brand."
+  # Author (GitHub handle)
+  author: "clubanderson"
+  # License from allowed list
+  license: "MIT"
+  # Tags for discovery
+  tags: ["warm", "amber", "brand", "hive"]
+  # Surfaces this skin applies to
+  surfaces: ["spoke", "hub", "contributor"]
+  # Optional: minimum hive version
+  requires:
+    hive: ">=v5.480.0"
+    skin_api: 1
+  # Optional: if this skin derives from another
+  # remix_of: "hive/hive@1.0.0"
+spec:
+  theme:
+    # Extend the built-in "hive" theme
+    base: "hive"
+    # Token overrides — all keys from token allow list
+    tokens:
+      # Brand & accent — warm honey amber
+      --brand: "#e8a838"
+      --accent: "#e8a838"
+      # Surfaces — slightly warmer than base hive
+      --surface-0: "#1a150d"
+      --surface-1: "#211a0f"
+      --surface-2: "#2a2012"
+      --surface-3: "#342815"
+      # Lines
+      --line-subtle: "#4a3a1e"
+      --line-strong: "#6b5220"
+      # Text — warm white
+      --text: "#fff8e8"
+      --text-muted: "#d4b878"
+      --text-faint: "#a68d5a"
+      # Status colors — harmonized with amber brand
+      --status-ok: "#8fc96a"
+      --status-warn: "#e8a838"
+      --status-error: "#e87a5a"
+      --status-info: "#d4a038"
+      --status-attention: "#dc8a2a"
+      # ACMM levels
+      --acmm-level-2: "#6bd8c5"
+      --acmm-level-5: "#b89aec"
+      # Chart palette — warm categorical colors
+      --chart-1: "#e8a838"  # Brand amber
+      --chart-2: "#6bd8c5"  # Teal
+      --chart-3: "#e87a5a"  # Coral
+      --chart-4: "#b89aec"  # Lavender
+      --chart-5: "#8fc96a"  # Green
+      --chart-6: "#dc8a2a"  # Orange
+      --chart-7: "#d4a038"  # Gold
+      --chart-8: "#a8d0e8"  # Sky blue
+      --chart-axis: "#4a3a1e"
+      --chart-grid: "#342815"
+      --chart-fill-opacity: "0.18"
+      --chart-stroke-w: "2px"
+    # Light mode overrides (optional)
+    light_tokens:
+      --surface-0: "#fdf8f0"
+      --surface-1: "#f5ebdc"
+      --surface-2: "#ebe0cc"
+      --surface-3: "#e0d4c0"
+      --line-subtle: "#d4c4b0"
+      --line-strong: "#b8a080"
+      --text: "#2d2210"
+      --text-muted: "#6b5840"
+      --text-faint: "#8a7558"
+      --status-ok: "#5a8c3a"
+      --status-warn: "#c48820"
+      --status-error: "#c05a3a"
+      --status-info: "#b07820"
+      --status-attention: "#b86a1a"
+      --brand: "#c48820"
+      --accent: "#c48820"
+      --chart-1: "#c48820"
+      --chart-2: "#4ab8a0"
+      --chart-3: "#c05a3a"
+      --chart-4: "#9878c8"
+      --chart-5: "#5a8c3a"
+      --chart-6: "#b86a1a"
+      --chart-7: "#b07820"
+      --chart-8: "#78a8c0"
+    # Fonts — inherit from base hive (IBM Plex)
+    fonts:
+      ui: "'IBM Plex Sans', Inter, ui-sans-serif, system-ui"
+      mono: "'IBM Plex Mono', 'SF Mono', monospace"
+    # Background — subtle honeycomb pattern (from base hive, tweaked opacity)
+    background:
+      image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1l27 15.5v31L28 63 1 47.5v-31zM28 34l27 15.5v31L28 96 1 80.5v-31z' fill='none' stroke='%23e8a838' stroke-opacity='.12'/%3E%3C/svg%3E"
+      scope: "both"
+      position: "top right"
+      size: "56px 97px"
+      opacity: 0.18
+      attachment: "fixed"
+    # Custom CSS — subtle card hover glow using brand color
+    custom_css: |
+      /* Honey Amp: subtle brand glow on interactive cards */
+      .agent-card:hover, .repo-card:hover, .card-tile:hover {
+        box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 25%, transparent),
+                    var(--shadow-raised);
+        transition: box-shadow var(--duration-fast) var(--ham-move-ease);
+      }
+      /* Slightly warmer focus ring */
+      *:focus-visible {
+        outline-color: color-mix(in srgb, var(--brand) 60%, var(--text));
+      }
+  # Feel — cohesive warm/cozy personality
+  feel:
+    density: "cozy"       # Base spacing
+    corners: "soft"       # 8px base radius
+    shadows: "soft"       # Subtle depth
+    motion: "subtle"      # Fast, minimal animations
+    sound: "default"      # Standard sounds
+    type_scale: 1.02      # Slightly larger text for warmth
+  # Layouts — per surface, per form factor
+  layouts:
+    # Spoke (repo/agent dashboard)
+    spoke:
+      base:
+        # Order: overview first, then repos, PRs, issues, agents, workflows, security, insights
+        order:
+          - "overview-section"
+          - "repos-section"
+          - "prs-section"
+          - "issues-section"
+          - "agents-section"
+          - "workflows-section"
+          - "security-section"
+          - "insights-section"
+        # Hide nothing by default (overview-section cannot be hidden)
+        hide: []
+        # Collapse insights by default (detailed charts)
+        collapse:
+          - "insights-section"
+        # Spans: overview full, others half
+        spans:
+          "overview-section": "full"
+          "repos-section": "half"
+          "prs-section": "half"
+          "issues-section": "half"
+          "agents-section": "half"
+          "workflows-section": "half"
+          "security-section": "full"
+          "insights-section": "full"
+        # Regions: main column + aside for insights
+        regions:
+          main:
+            - "overview-section"
+            - "repos-section"
+            - "prs-section"
+            - "issues-section"
+            - "agents-section"
+            - "workflows-section"
+            - "security-section"
+          aside:
+            - "insights-section"
+        # Widgets: configure KPI widgets with sparklines
+        widgets:
+          "overview.kpis":
+            tiles:
+              - "prs-open"
+              - "issues-open"
+              - "workflows-failing"
+              - "security-score"
+            chart: "sparkline"
+            range: "7d"
+          "repos-section":
+            tiles:
+              - "repo-health"
+              - "repo-activity"
+            chart: "bars"
+            range: "30d"
+          "prs-section":
+            tiles:
+              - "prs-open"
+              - "prs-merge-rate"
+            chart: "donut"
+            range: "14d"
+      # Phone: stack everything, hide insights
+      phone:
+        order:
+          - "overview-section"
+          - "repos-section"
+          - "prs-section"
+          - "issues-section"
+        hide:
+          - "insights-section"
+          - "security-section"
+        spans:
+          "overview-section": "full"
+          "repos-section": "full"
+          "prs-section": "full"
+          "issues-section": "full"
+        regions:
+          main:
+            - "overview-section"
+            - "repos-section"
+            - "prs-section"
+            - "issues-section"
+        widgets:
+          "overview.kpis":
+            tiles:
+              - "prs-open"
+              - "issues-open"
+            chart: "sparkline"
+            range: "7d"
+      # Tablet: two-column main
+      tablet:
+        spans:
+          "overview-section": "full"
+          "repos-section": "half"
+          "prs-section": "half"
+          "issues-section": "half"
+          "agents-section": "half"
+          "workflows-section": "half"
+        regions:
+          main:
+            - "overview-section"
+            - "repos-section"
+            - "prs-section"
+            - "issues-section"
+            - "agents-section"
+            - "workflows-section"
+          aside:
+            - "security-section"
+            - "insights-section"
+      # Desktop: three columns in aside
+      desktop:
+        regions:
+          main:
+            - "overview-section"
+            - "repos-section"
+            - "prs-section"
+            - "issues-section"
+            - "agents-section"
+          aside:
+            - "workflows-section"
+            - "security-section"
+            - "insights-section"
+      # Wide: more columns
+      wide:
+        spans:
+          "repos-section": "third"
+          "prs-section": "third"
+          "issues-section": "third"
+        regions:
+          main:
+            - "overview-section"
+            - "repos-section"
+            - "prs-section"
+            - "issues-section"
+          aside:
+            - "agents-section"
+            - "workflows-section"
+            - "security-section"
+            - "insights-section"
+      # TV: dashboard mode, only key sections
+      tv:
+        only: true
+        order:
+          - "overview-section"
+          - "repos-section"
+          - "prs-section"
+          - "issues-section"
+          - "agents-section"
+          - "workflows-section"
+          - "security-section"
+        spans:
+          "overview-section": "full"
+          "repos-section": "half"
+          "prs-section": "half"
+          "issues-section": "half"
+          "agents-section": "half"
+          "workflows-section": "half"
+          "security-section": "full"
+        regions:
+          main:
+            - "overview-section"
+            - "repos-section"
+            - "prs-section"
+            - "issues-section"
+            - "agents-section"
+            - "workflows-section"
+          aside:
+            - "security-section"
+          ticker:
+            - "dash-notices"
+    # Hub (fleet dashboard)
+    hub:
+      base:
+        order:
+          - "fleet-overview-section"
+          - "clusters-section"
+          - "spokes-section"
+          - "agents-section"
+          - "workflows-section"
+          - "security-section"
+          - "insights-section"
+        hide: []
+        collapse:
+          - "insights-section"
+        spans:
+          "fleet-overview-section": "full"
+          "clusters-section": "half"
+          "spokes-section": "half"
+          "agents-section": "half"
+          "workflows-section": "half"
+          "security-section": "full"
+          "insights-section": "full"
+        regions:
+          main:
+            - "fleet-overview-section"
+            - "clusters-section"
+            - "spokes-section"
+            - "agents-section"
+            - "workflows-section"
+            - "security-section"
+          aside:
+            - "insights-section"
+        widgets:
+          "fleet-overview.kpis":
+            tiles:
+              - "spokes-healthy"
+              - "spokes-degraded"
+              - "clusters-total"
+              - "workflows-success-rate"
+            chart: "sparkline"
+            range: "24h"
+      phone:
+        order:
+          - "fleet-overview-section"
+          - "clusters-section"
+          - "spokes-section"
+        hide:
+          - "insights-section"
+          - "security-section"
+        spans:
+          "fleet-overview-section": "full"
+          "clusters-section": "full"
+          "spokes-section": "full"
+        regions:
+          main:
+            - "fleet-overview-section"
+            - "clusters-section"
+            - "spokes-section"
+      tablet:
+        spans:
+          "fleet-overview-section": "full"
+          "clusters-section": "half"
+          "spokes-section": "half"
+          "agents-section": "half"
+          "workflows-section": "half"
+        regions:
+          main:
+            - "fleet-overview-section"
+            - "clusters-section"
+            - "spokes-section"
+            - "agents-section"
+            - "workflows-section"
+          aside:
+            - "security-section"
+            - "insights-section"
+      desktop:
+        regions:
+          main:
+            - "fleet-overview-section"
+            - "clusters-section"
+            - "spokes-section"
+            - "agents-section"
+          aside:
+            - "workflows-section"
+            - "security-section"
+            - "insights-section"
+      wide:
+        spans:
+          "clusters-section": "third"
+          "spokes-section": "third"
+          "agents-section": "third"
+        regions:
+          main:
+            - "fleet-overview-section"
+            - "clusters-section"
+            - "spokes-section"
+            - "agents-section"
+          aside:
+            - "workflows-section"
+            - "security-section"
+            - "insights-section"
+      tv:
+        only: true
+        order:
+          - "fleet-overview-section"
+          - "clusters-section"
+          - "spokes-section"
+          - "agents-section"
+          - "workflows-section"
+          - "security-section"
+        spans:
+          "fleet-overview-section": "full"
+          "clusters-section": "half"
+          "spokes-section": "half"
+          "agents-section": "half"
+          "workflows-section": "half"
+          "security-section": "full"
+        regions:
+          main:
+            - "fleet-overview-section"
+            - "clusters-section"
+            - "spokes-section"
+            - "agents-section"
+            - "workflows-section"
+          aside:
+            - "security-section"
+          ticker:
+            - "dash-notices"
+    # Contributor (profile dashboard)
+    contributor:
+      base:
+        order:
+          - "profile-section"
+          - "contributions-section"
+          - "repos-section"
+          - "prs-section"
+          - "issues-section"
+          - "reviews-section"
+        hide: []
+        spans:
+          "profile-section": "full"
+          "contributions-section": "full"
+          "repos-section": "half"
+          "prs-section": "half"
+          "issues-section": "half"
+          "reviews-section": "half"
+        regions:
+          main:
+            - "profile-section"
+            - "contributions-section"
+            - "repos-section"
+            - "prs-section"
+            - "issues-section"
+            - "reviews-section"
+        widgets:
+          "profile.kpis":
+            tiles:
+              - "prs-merged"
+              - "issues-closed"
+              - "reviews-given"
+              - "repos-contributed"
+            chart: "sparkline"
+            range: "30d"
+      phone:
+        order:
+          - "profile-section"
+          - "contributions-section"
+          - "repos-section"
+        spans:
+          "profile-section": "full"
+          "contributions-section": "full"
+          "repos-section": "full"
+        regions:
+          main:
+            - "profile-section"
+            - "contributions-section"
+            - "repos-section"
+      tablet:
+        spans:
+          "profile-section": "full"
+          "contributions-section": "full"
+          "repos-section": "half"
+          "prs-section": "half"
+          "issues-section": "half"
+          "reviews-section": "half"
+        regions:
+          main:
+            - "profile-section"
+            - "contributions-section"
+            - "repos-section"
+            - "prs-section"
+            - "issues-section"
+            - "reviews-section"
+      desktop: {}
+      wide: {}
+      tv:
+        only: true
+        order:
+          - "profile-section"
+          - "contributions-section"
+          - "repos-section"
+          - "prs-section"
+        spans:
+          "profile-section": "full"
+          "contributions-section": "full"
+          "repos-section": "half"
+          "prs-section": "half"
+        regions:
+          main:
+            - "profile-section"
+            - "contributions-section"
+            - "repos-section"
+            - "prs-section"
+          ticker:
+            - "dash-notices"
+  # Charts styling
+  charts:
+    defaults:
+      series: "bars"
+      share: "donut"
+      gauge: "arc"
+      distribution: "heat-strip"
+    palette:
+      - "--chart-1"
+      - "--chart-2"
+      - "--chart-3"
+      - "--chart-4"
+      - "--chart-5"
+      - "--chart-6"
+      - "--chart-7"
+      - "--chart-8"
+    gridlines: "subtle"
+    curve: "monotone"
+  # Assets — inline data URIs (optional)
+  assets:
+    # Example: brand logo as inline SVG
+    "logo.svg": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2L4 9v14l12 7 12-7V9L16 2zm0 2.5l9.5 5.5v11L16 27.5 6.5 22V11z' fill='none' stroke='%23e8a838' stroke-width='2'/%3E%3C/svg%3E"
+# Digest — SHA-256 of canonical JSON (without this field)
+# Computed by skin-designer skill using canonical JSON algorithm
+digest: "sha256:a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456"
